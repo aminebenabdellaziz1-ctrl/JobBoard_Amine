@@ -1,0 +1,25 @@
+# Outils d'infrastructure pour les ateliers (RabbitMQ, Keycloak, SonarQube)
+# Utilisation : docker compose -f docker-compose.tools.yml up -d
+services:
+  rabbitmq:
+    image: rabbitmq:3-management
+    container_name: jobboard-rabbitmq
+    ports:
+      - "5672:5672"
+      - "15672:15672" # UI : http://localhost:15672 (guest / guest)
+
+  keycloak:
+    image: quay.io/keycloak/keycloak:26.0
+    container_name: jobboard-keycloak
+    command: start-dev
+    environment:
+      KEYCLOAK_ADMIN: admin
+      KEYCLOAK_ADMIN_PASSWORD: admin
+    ports:
+      - "8180:8080" # UI : http://localhost:8180 (admin / admin)
+
+  sonarqube:
+    image: sonarqube:lts-community
+    container_name: jobboard-sonarqube
+    ports:
+      - "9000:9000" # UI : http://localhost:9000 (admin / admin)

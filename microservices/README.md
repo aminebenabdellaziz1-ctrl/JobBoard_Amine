@@ -133,3 +133,25 @@ Deuxième instance :
 ## Capture du dashboard Eureka
 
 ![Dashboard Eureka](docs/eureka-dashboard.png)
+
+## Atelier Sécurité (Keycloak / OAuth2 JWT)
+
+L'API Gateway intègre `spring-boot-starter-security` et `spring-boot-starter-oauth2-resource-server` (`gateway/config/SecurityConfig.java`).
+Par défaut (`gateway.security.enabled=false`), les routes restent ouvertes pour faciliter les tests locaux.
+Pour activer la validation JWT avec Keycloak (`http://localhost:8180/realms/jobboard`) :
+```powershell
+cd gateway
+mvn spring-boot:run -Dspring-boot.run.profiles=security
+```
+
+## Atelier SonarQube & Outils Docker
+
+Un fichier `docker-compose.tools.yml` permet de lancer **RabbitMQ** (`15672`), **Keycloak** (`8180`) et **SonarQube** (`9000`) :
+```powershell
+docker compose -f docker-compose.tools.yml up -d
+```
+Analyse SonarQube d'un microservice Spring Boot :
+```powershell
+mvn clean verify sonar:sonar -Dsonar.host.url=http://localhost:9000 -Dsonar.token=TON_TOKEN
+```
+Pour le monolithe Symfony / Node.js / Python, utiliser `sonar-scanner` à la racine (fichier `sonar-project.properties`).

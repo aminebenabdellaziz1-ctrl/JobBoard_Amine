@@ -1,0 +1,14 @@
+# =====================================================================
+#  Profil "security" : active l'authentification JWT (Keycloak)
+#  Lancement : mvn spring-boot:run -Dspring-boot.run.profiles=security
+# =====================================================================
+gateway:
+  security:
+    enabled: true
+
+spring:
+  security:
+    oauth2:
+      resourceserver:
+        jwt:
+          issuer-uri: http://localhost:8180/realms/jobboard

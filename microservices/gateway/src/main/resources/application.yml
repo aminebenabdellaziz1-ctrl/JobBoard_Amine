@@ -67,6 +67,22 @@ spring:
               predicates:
                 - Path=/api/jobs, /api/jobs/**
 
+            # ---------- Meeting (Node.js) ----------
+            - id: MEETING
+              uri: lb://meeting
+              predicates:
+                - Path=/meetings, /meetings/**
+              filters:
+                - RewritePath=/meetings(?<segment>/?.*), /api/meetings$\{segment}
+
+            # ---------- Notification (Python) ----------
+            - id: NOTIFICATION
+              uri: lb://notification
+              predicates:
+                - Path=/notifications, /notifications/**
+              filters:
+                - RewritePath=/notifications(?<segment>/?.*), /api/notifications$\{segment}
+
 # ---------- Eureka ----------
 eureka:
   client:
